@@ -376,6 +376,7 @@
 
     <!--ComboBox Start -->
     <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+        
 
         <Setter Property="OverridesDefaultStyle" Value="true"/>
         <Setter Property="IsTabStop" Value="false"/>
@@ -473,6 +474,16 @@
                             <Setter Property="Background" TargetName="splitBorder" Value="{DynamicResource ComboBox.Disabled.Editable.Button.Background}"/>
                             <Setter Property="BorderBrush" TargetName="splitBorder" Value="{DynamicResource ComboBox.Disabled.Editable.Button.Border}"/>
                         </MultiDataTrigger>
+
+                        <DataTrigger
+                                    Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type Border}}}"
+                                    Value="Selected">
+
+                            <Setter TargetName="templateRoot"
+                                    Property="Background"
+                                    Value="#ff3399ff"/>
+
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -619,6 +630,11 @@
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Background" Value="{DynamicResource Default.Static.Background}" />
             </Trigger>
+
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Border}}"
+             Value="Selected">
+                <Setter Property="Background" Value="#ff3399ff"/>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
     <Style  TargetType="{x:Type ComboBoxItem}">
@@ -745,5 +761,37 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="LayerBorderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Border.BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}"
+                     Value="Selected">
+                <Setter Property="Background" Value="#ff3399ff"/>
+            </DataTrigger>
+
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="#ff3399ff"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LayerStackPanelStyle" TargetType="{x:Type StackPanel}">
+        <Setter Property="Background" Value="Transparent"/>
+
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Border}}"
+                     Value="Selected">
+                <Setter Property="Background" Value="#ff3399ff"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
     
+    
+    
+
 </ResourceDictionary>

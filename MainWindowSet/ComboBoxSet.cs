@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -140,35 +141,37 @@ namespace SummaBarcodeCreater
             }
         }
 
-        
-        public void Method_Layer(MainWindow mainwindow, Settings currentSettings, string[] ColorName,int t)//добавление слоев
+
+        public void Method_Layer(MainWindow mainwindow, Settings currentSettings, string[] ColorName, int t)
         {
             bord_count = 0;
             win = mainwindow;
             settings = currentSettings;
-           
-            var border = new Border();
 
-            border.SetResourceReference(Border.BorderBrushProperty,"Border.BorderBrush");
-
-            border.Margin = new Thickness(15, 0, 15, 5);
-            border.CornerRadius = new CornerRadius(10);
-            border.BorderThickness = new Thickness(1);
-            border.Height = 60;
-            border.VerticalAlignment = VerticalAlignment.Top;
-            border.HorizontalAlignment = HorizontalAlignment.Stretch;
+            // Внешний Border
+            var border = new Border
+            {
+                Margin = new Thickness(15, 0, 15, 5),
+                Height = 60,
+                VerticalAlignment = VerticalAlignment.Top,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Style = (Style)win.FindResource("LayerBorderStyle"),
+                Tag = null
+            };
 
             // Основной StackPanel
             var mainPanel = new StackPanel
             {
-                Margin = new Thickness(5)
+                Margin = new Thickness(5),
+                Style = (Style)win.FindResource("LayerStackPanelStyle")
             };
 
             // Верхняя строка с заголовками
             var titlePanel = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
-                Margin = new Thickness(0, 0, 0, 5)
+                Margin = new Thickness(0, 0, 0, 5),
+                Style = (Style)win.FindResource("LayerStackPanelStyle")
             };
 
             var spotText = new TextBlock
@@ -196,7 +199,8 @@ namespace SummaBarcodeCreater
             var controlsPanel = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
-                HorizontalAlignment = HorizontalAlignment.Stretch
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Style = (Style)win.FindResource("LayerStackPanelStyle")
             };
 
             var spot = new TextBox
@@ -213,7 +217,6 @@ namespace SummaBarcodeCreater
 
             var tool = new ComboBox
             {
-
                 Margin = new Thickness(6, 0, 5, 0),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
@@ -232,6 +235,7 @@ namespace SummaBarcodeCreater
                     pref = Tool_name(tl)
                 });
             }
+
             tool.Loaded += CloseCmbBx;
             tool.DropDownClosed += CloseCmbBx;
 
@@ -250,7 +254,10 @@ namespace SummaBarcodeCreater
                 }
             }
 
-            tool.SelectedItem = tool.Items.Cast<ComboItems>().First(x => x.Value == t);
+            tool.SelectedItem = tool.Items
+                .Cast<ComboItems>()
+                .FirstOrDefault(x => x.Value == t);
+
             // Собираем разметку
             controlsPanel.Children.Add(spot);
             controlsPanel.Children.Add(tool);
@@ -259,34 +266,38 @@ namespace SummaBarcodeCreater
             mainPanel.Children.Add(controlsPanel);
 
             border.Child = mainPanel;
+
+            // Обработчик клика по любой области Border, включая дочерние элементы
+            border.PreviewMouseLeftButtonDown += Border_PreviewMouseLeftButtonDown;
+
             win.Layers_Stack.Children.Add(border);
 
             win.Height += 65;
-
-            border.MouseEnter += Border_MouseEnter;
-            border.MouseLeave += Border_MouseLeave;
         }
 
-      
-
-        private void Border_MouseEnter(object sender, MouseEventArgs e)
+        private void Border_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            Border border = (Border)sender;
+            if (e.OriginalSource is DependencyObject source)
+            {
+                // Проверяем, находится ли источник клика внутри ComboBox
+                DependencyObject parent = source;
 
-            // Цвет рамки
-            border.BorderBrush = new SolidColorBrush(
-                (Color)ColorConverter.ConvertFromString("#ff3399ff"));
+                while (parent != null)
+                {
+                    if (parent is ComboBox)
+                        return;
 
+                    parent = VisualTreeHelper.GetParent(parent);
+                }
+            }
+
+            if (sender is Border border)
+            {
+                bool isSelected = border.Tag?.ToString() == "Selected";
+                border.Tag = isSelected ? null : "Selected";
+            }
         }
 
-        private void Border_MouseLeave(object sender, MouseEventArgs e)
-        {
-            Border border = (Border)sender;
 
-            border.SetResourceReference(
-                Border.BorderBrushProperty,
-                "Border.BorderBrush");
-
-        }
     }
 }

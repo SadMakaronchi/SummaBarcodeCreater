@@ -44,8 +44,20 @@
            
         </StackPanel>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
-                <Button Name="AddLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20" Click="Addlayer_click"/>
-                <Button Name="RenameLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
+            <Button Name="AddLayer" Margin="20,0,0,0" 
+                        VerticalAlignment="bottom" 
+                        HorizontalAlignment="Left" 
+                        Height="20" Width="20" 
+                        Click="Addlayer_click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/SummaBarcodeCreater;component/icons/add.png">
+                    </Image>
+                </StackPanel>
+            </Button>
+                        
+
+
+            <Button Name="RenameLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
                 <Button Name="UpLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
                 <Button Name="DownLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
             </StackPanel>
