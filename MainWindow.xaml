@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:SummaBarcodeCreater"
              mc:Ignorable="d" 
-             Loaded="Window_Loaded" MinWidth="330" Width="330" Height="540" ResizeMode="NoResize" Title="Настройки файла резки" WindowStartupLocation="CenterScreen" Topmost="True">
+             Loaded="Window_Loaded" MinWidth="340" Width="340" Height="580"  ResizeMode="NoResize" Title="Настройки файла резки" WindowStartupLocation="CenterScreen" Topmost="True">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -17,40 +17,54 @@
 
 
 
-    <Grid Margin="0,0,0,0">
+    <StackPanel Margin="0,0,0,0">
+        <Grid Margin="0" VerticalAlignment="Top" HorizontalAlignment="Stretch">
+            <ComboBox Name="Velosity" MinWidth="100" Height="24" Margin="120,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            <ComboBox Name="Overcut" MinWidth="100" Height="24" Margin="120,40,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            <TextBlock Text="Скорость резки" Margin="20,13,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Text="Перерез кривой" Margin="20,44,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Text="Размытие кривой" Margin="45,71,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Text="Добавление второго баркода" Margin="45,91,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Text="Добавить имя документа сверху макета" Margin="45,113,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <CheckBox Name="Smothing" Margin="20,73,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            <CheckBox Name="Barcode2" Margin="20,93,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            <CheckBox Name="NameDoc" Margin="20,113,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Name="PathCon" Margin="20,193,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Путь сохранения файла резки:"/>
+            <TextBox Name="Path" Margin="20,212,105,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" IsEnabled="False"/>
+            <Button Name="PathButton" Margin="0,212,20,0" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="24" Content="Выбрать" Click="FolderClick"/>
+            <TextBlock Name="PlxCheckText" Text="Создать *plx файл для сервера резки ColorGate" Margin="45,133,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <CheckBox x:Name="PlxCheck" Margin="20,134,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <CheckBox x:Name="CustomPLt" Margin="20,155,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Text="Использовать встроенный экспорт" Margin="45,154,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <CheckBox Name="PdfContour" Margin="20,175,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Name="PdfContourText" Text="Использовать в качестве файла резки pdf" Margin="45,174,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+        <StackPanel Margin ="0" Name="Layers_Stack" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+            <TextBlock Name="ColorNm" Margin="20,5,0,5" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Слои резки в задании:"/>
+           
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
+                <Button Name="AddLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20" Click="Addlayer_click"/>
+                <Button Name="RenameLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
+                <Button Name="UpLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
+                <Button Name="DownLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
+            </StackPanel>
 
-        <ComboBox Name="Velosity" MinWidth="100" Height="24" Margin="120,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
-        <ComboBox Name="Overcut" MinWidth="100" Height="24" Margin="120,50,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
-        <TextBlock Text="Скорость резки" Margin="20,23,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Text="Перерез кривой" Margin="20,54,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Text="Размытие кривой" Margin="45,81,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Text="Добавление второго баркода" Margin="45,101,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Text="Добавить имя документа сверху макета" Margin="45,123,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <CheckBox Name="Smothing" Margin="20,83,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
-        <CheckBox Name="Barcode2" Margin="20,103,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
-        <CheckBox Name="NameDoc" Margin="20,123,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Name="PathCon" Margin="20,203,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Путь сохранения файла резки:"/>
-        <TextBox Name="Path" Margin="20,222,105,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" IsEnabled="False"/>
-        <Button Name="PathButton" Margin="0,222,20,0" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="24" Content="Выбрать" Click="FolderClick"/>
-        <Button Name="OK" Margin="20,440,20,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="30" Content="Сохранить настройки" Click="Ok_click"/>
-        <TextBlock Name="ColorNm" Margin="20,245,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Имена спотовых цветов для поиска контура"/>
-        <TextBox Name="Color" Margin="20,264,20,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24"/>
-        <TextBlock Name="Bleed" Margin="20,292,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Отступы от меток до края страницы:"/>
-        <TextBlock Name="up" Margin="20,317,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Сверху:"/>
-        <TextBlock Name="down" Margin="20,347,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Снизу:"/>
-        <TextBlock Name="right" Margin="20,377,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Справа:"/>
-        <TextBlock Name="bottom" Margin="20,407,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Слева:"/>
-        <TextBox x:Name="UpBleed" Margin="73,312,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-        <TextBox x:Name="DownBleed" Margin="73,342,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-        <TextBox x:Name="RightBleed" Margin="73,372,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-        <TextBox x:Name="LeftBleed" Margin="73,402,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-        <TextBlock Name="PlxCheckText" Text="Создать *plx файл для сервера резки ColorGate" Margin="45,143,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <CheckBox x:Name="PlxCheck" Margin="20,144,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <CheckBox x:Name="CustomPLt" Margin="20,165,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Text="Использовать встроенный экспорт" Margin="45,164,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <CheckBox Name="PdfContour" Margin="20,185,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Name="PdfContourText" Text="Использовать в качестве файла резки pdf" Margin="45,184,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-    </Grid>
+        <Grid Margin="0" VerticalAlignment="Bottom">
+            <TextBlock Name="Bleed" Margin="20,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Отступы от меток до края страницы:"/>
+            <TextBlock Name="up" Margin="20,32,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Сверху:"/>
+            <TextBlock Name="down" Margin="20,64,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Снизу:"/>
+            <TextBlock Name="right" Margin="20,94,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Справа:"/>
+            <TextBlock Name="bottom" Margin="20,124,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Слева:"/>
+            <TextBox x:Name="UpBleed" Margin="73,30,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
+            <TextBox x:Name="DownBleed" Margin="73,60,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
+            <TextBox x:Name="RightBleed" Margin="73,90,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
+            <TextBox x:Name="LeftBleed" Margin="73,120,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
+            <Button Name="OK" Margin="20,155,20,20" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="30" Content="Сохранить настройки" Click="Ok_click"/>
+        </Grid>
+    </StackPanel>
+    
+   
 
 
 </Window>

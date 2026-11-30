@@ -24,6 +24,7 @@
     <SolidColorBrush x:Key="Container.Static.Background" Color="#ffffffff" />
     <SolidColorBrush x:Key="Default.Static.Inverted.Foreground" Color="#ffffff" />
     <SolidColorBrush x:Key="ComboBox.Border.Popup.Item.MouseOver" Color="#ffb2b2b2"/>
+    <SolidColorBrush x:Key="Border.Static.Border" Color="#ffb2b2b2"/>
 
     <SolidColorBrush x:Key="LightestGrey.TabControl.Static.Border" Color="#ff00adfe" />
     <SolidColorBrush x:Key="LightestGrey.TabItem.Static.Border" Color="#ffeaeaea"/>
@@ -47,6 +48,7 @@
     <SolidColorBrush x:Key="LightestGrey.Container.Static.Background" Color="#ffffffff" />
     <SolidColorBrush x:Key="LightestGrey.Default.Static.Inverted.Foreground" Color="#ffffffff" />
     <SolidColorBrush x:Key="LightestGrey.ComboBox.Border.Popup.Item.MouseOver" Color="#ffb2b2b2"/>
+    <SolidColorBrush x:Key="LightestGrey.Border.BorderBrush" Color="#ffb2b2b2"/>
 
     <SolidColorBrush x:Key="MediumGrey.TabControl.Static.Border" Color="#ff00adfe" />
     <SolidColorBrush x:Key="MediumGrey.TabItem.Static.Border" Color="#ffe2e2e2"/>
@@ -70,6 +72,7 @@
     <SolidColorBrush x:Key="MediumGrey.Container.Static.Background" Color="#ffffffff" />
     <SolidColorBrush x:Key="MediumGrey.Default.Static.Inverted.Foreground" Color="#ffffffff" />
     <SolidColorBrush x:Key="MediumGrey.ComboBox.Border.Popup.Item.MouseOver" Color="#ffb2b2b2"/>
+    <SolidColorBrush x:Key="MediumGrey.Border.BorderBrush" Color="#ffb2b2b2"/>
 
     <SolidColorBrush x:Key="DarkGrey.TabControl.Static.Border" Color="#ff3399ff" />
     <SolidColorBrush x:Key="DarkGrey.TabItem.Static.Border" Color="#ff2d2d2d"/>
@@ -93,6 +96,7 @@
     <SolidColorBrush x:Key="DarkGrey.Container.Static.Background" Color="#ff2d2d2d" />
     <SolidColorBrush x:Key="DarkGrey.Default.Static.Inverted.Foreground" Color="#ff2d2d2d" />
     <SolidColorBrush x:Key="DarkGrey.ComboBox.Border.Popup.Item.MouseOver" Color="#ff0078d7"/>
+    <SolidColorBrush x:Key="DarkGrey.Border.BorderBrush" Color="#ff2d2d2d"/>
 
     <SolidColorBrush x:Key="Black.TabControl.Static.Border" Color="#ff3399ff" />
     <SolidColorBrush x:Key="Black.TabItem.Static.Border" Color="#ff323232"/>
@@ -116,6 +120,7 @@
     <SolidColorBrush x:Key="Black.Container.Static.Background" Color="#ff000000" />
     <SolidColorBrush x:Key="Black.Default.Static.Inverted.Foreground" Color="#ff0f0f0f" />
     <SolidColorBrush x:Key="Black.ComboBox.Border.Popup.Item.MouseOver" Color="#ff0078d7"/>
+    <SolidColorBrush x:Key="Black.Border.BorderBrush" Color="#ff5a5a5a"/>
 
     <SolidColorBrush x:Key="ModernUIDark.TabControl.Static.Border" Color="#ff3399ff" />
     <SolidColorBrush x:Key="ModernUIDark.TabItem.Static.Border" Color="#ff323232"/>
@@ -139,6 +144,7 @@
     <SolidColorBrush x:Key="ModernUIDark.Container.Static.Background" Color="#ff000000" />
     <SolidColorBrush x:Key="ModernUIDark.Default.Static.Inverted.Foreground" Color="#ff0f0f0f" />
     <SolidColorBrush x:Key="ModernUIDark.ComboBox.Border.Popup.Item.MouseOver" Color="#ff0078d7"/>
+    <SolidColorBrush x:Key="ModernUIDark.Border.BorderBrush" Color="#ff5a5a5a"/>
 
     <!--#endregion colors styles resource-->
 
@@ -185,5 +191,6 @@
     <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Border" Color="#FFBFBFBF"/>
     <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Background" Color="Transparent"/>
     <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Border" Color="Transparent"/>
+    <SolidColorBrush x:Key="Border.BorderBrush" Color="#FFABADB3"/>
 
 </ResourceDictionary>

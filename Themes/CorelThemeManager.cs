@@ -35,7 +35,8 @@ namespace SummaBarcodeCreater
          "Container.Text.Static.Foreground" ,
          "Container.Static.Background" ,
          "Default.Static.Inverted.Foreground" ,
-         "ComboBox.Border.Popup.Item.MouseOver"
+         "ComboBox.Border.Popup.Item.MouseOver",
+         "Border.BorderBrush"
         };
 
         private void LoadStyle(string name)
