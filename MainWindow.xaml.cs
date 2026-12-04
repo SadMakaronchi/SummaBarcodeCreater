@@ -129,9 +129,12 @@ namespace SummaBarcodeCreater
                         Color color = (Color)ColorConverter.ConvertFromString("#ff3399ff");
                         if (br.Background is SolidColorBrush brush && brush.Color == color)
                         {
-                            Layers_Stack.Children.RemoveAt(i);
-                            Layers_Stack.Children.Insert(i - 1, br);
-                            break;
+                            if (i - 1 > 1)
+                            {
+                                Layers_Stack.Children.RemoveAt(i);
+                                Layers_Stack.Children.Insert(i - 1, br);
+                                break;
+                            }
                         }
                     }
                 }
@@ -144,7 +147,7 @@ namespace SummaBarcodeCreater
 
         }
 
-        public void LayerDown_click(object sender, RoutedEventArgs e)//Слой наверх
+        public void LayerDown_click(object sender, RoutedEventArgs e)//Слой вниз
         {
             try
             {
@@ -156,8 +159,11 @@ namespace SummaBarcodeCreater
                         Color color = (Color)ColorConverter.ConvertFromString("#ff3399ff");
                         if (br.Background is SolidColorBrush brush && brush.Color == color)
                         {
-                            Layers_Stack.Children.RemoveAt(i);
-                            Layers_Stack.Children.Insert(i + 1, br);
+                            if (Layers_Stack.Children.Count > i + 1)
+                            {
+                                Layers_Stack.Children.RemoveAt(i);
+                                Layers_Stack.Children.Insert(i + 1, br);
+                            }
                             break;
                         }
                     }
