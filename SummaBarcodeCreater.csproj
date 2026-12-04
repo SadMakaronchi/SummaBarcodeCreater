@@ -242,6 +242,15 @@
   <ItemGroup>
     <Resource Include="icons\add.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons\delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons\up.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="icons\down.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <ProjectExtensions />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

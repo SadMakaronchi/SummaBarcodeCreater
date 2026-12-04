@@ -1,8 +1,13 @@
 ﻿using Microsoft.WindowsAPICodePack.Dialogs;
 using SummaBarcodeCreater.MainWindowSet;
 using System;
+using System.Drawing;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using Application = Corel.Interop.VGCore.Application;
+using Color = System.Windows.Media.Color;
+using ColorConverter = System.Windows.Media.ColorConverter;
 using corel = Corel.Interop.VGCore;
 using MessageBox = System.Windows.MessageBox;
 using Window = System.Windows.Window;
@@ -64,12 +69,12 @@ namespace SummaBarcodeCreater
         }
 
        
-        public void Ok_click(object sender, RoutedEventArgs e)
+        public void Ok_click(object sender, RoutedEventArgs e) //кнопка сохранения
         {
             GetSetSettings gts = new GetSetSettings();
             gts.SetSettings(this);
         }
-        public void Addlayer_click(object sender, RoutedEventArgs e)
+        public void Addlayer_click(object sender, RoutedEventArgs e)//кнопка добавления слоя 
         {
             try
             {
@@ -88,10 +93,85 @@ namespace SummaBarcodeCreater
             }
         }
 
+        public void Deletelayer_click(object sender, RoutedEventArgs e)//удаление слоя
+        {
+            try
+            {
+                for (int i = Layers_Stack.Children.Count - 1; i >= 0; i--)
+                {
+                    if (Layers_Stack.Children[i] is Border br)
+                    {
+                        
+                        Color color = (Color)ColorConverter.ConvertFromString("#ff3399ff");
+                        if (br.Background is SolidColorBrush brush && brush.Color == color)
+                        {
+                            Layers_Stack.Children.RemoveAt(i);
+                            this.Height -= 65;
+                        }
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        public void LayerUp_click(object sender, RoutedEventArgs e)//Слой наверх
+        {
+            try
+            {
+                for (int i = Layers_Stack.Children.Count - 1; i >= 0; i--)
+                {
+                    if (Layers_Stack.Children[i] is Border br)
+                    {
+
+                        Color color = (Color)ColorConverter.ConvertFromString("#ff3399ff");
+                        if (br.Background is SolidColorBrush brush && brush.Color == color)
+                        {
+                            Layers_Stack.Children.RemoveAt(i);
+                            Layers_Stack.Children.Insert(i - 1, br);
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
 
 
-        [STAThread]
-        public void FolderClick(object sender, RoutedEventArgs e)
+        }
+
+        public void LayerDown_click(object sender, RoutedEventArgs e)//Слой наверх
+        {
+            try
+            {
+                for (int i = Layers_Stack.Children.Count - 1; i >= 0; i--)
+                {
+                    if (Layers_Stack.Children[i] is Border br)
+                    {
+
+                        Color color = (Color)ColorConverter.ConvertFromString("#ff3399ff");
+                        if (br.Background is SolidColorBrush brush && brush.Color == color)
+                        {
+                            Layers_Stack.Children.RemoveAt(i);
+                            Layers_Stack.Children.Insert(i + 1, br);
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+
+        }
+
+            [STAThread]
+        public void FolderClick(object sender, RoutedEventArgs e)//кнопка вызова проводника для выбора целевой папки
         {
            
             if (dialog.ShowDialog(this) == CommonFileDialogResult.Ok)

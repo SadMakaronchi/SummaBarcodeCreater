@@ -50,17 +50,45 @@
                         Height="20" Width="20" 
                         Click="Addlayer_click">
                 <StackPanel Orientation="Horizontal">
-                    <Image Source="/SummaBarcodeCreater;component/icons/add.png">
-                    </Image>
+                    <Image Source="/SummaBarcodeCreater;component/icons/add.png"/>
                 </StackPanel>
             </Button>
-                        
 
 
-            <Button Name="RenameLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
-                <Button Name="UpLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
-                <Button Name="DownLayer" Margin="10,0,0,0" VerticalAlignment="bottom" HorizontalAlignment="Left" Height="20" Width="20"/>
-            </StackPanel>
+
+            <Button Name="DeleteLayer" 
+                        Margin="10,0,0,0" 
+                        VerticalAlignment="bottom" 
+                        HorizontalAlignment="Left" 
+                        Height="20" 
+                        Width="20"
+                        Click="Deletelayer_click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/SummaBarcodeCreater;component/icons/delete.png"/>
+                </StackPanel>
+            </Button>
+            <Button Name="UpLayer" 
+                        Margin="10,0,0,0" 
+                        VerticalAlignment="bottom" 
+                        HorizontalAlignment="Left" 
+                        Height="20" Width="20"
+                        Click="LayerUp_click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/SummaBarcodeCreater;component/icons/up.png"/>
+                </StackPanel>
+            </Button>
+            <Button Name="DownLayer" 
+                        Margin="10,0,0,0" 
+                        VerticalAlignment="bottom" 
+                        HorizontalAlignment="Left" 
+                        Height="20" 
+                        Width="20"
+                        Click="LayerDown_click">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/SummaBarcodeCreater;component/icons/down.png"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
 
         <Grid Margin="0" VerticalAlignment="Bottom">
             <TextBlock Name="Bleed" Margin="20,5,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Отступы от меток до края страницы:"/>
