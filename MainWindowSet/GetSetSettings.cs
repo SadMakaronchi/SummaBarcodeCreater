@@ -58,7 +58,6 @@ namespace SummaBarcodeCreater.MainWindowSet
             win.Barcode2.IsChecked = settings.barc2;
             win.Path.Text = settings.path_plt;
             win.PlxCheck.IsChecked = settings.plx;
-            win.CustomPLt.IsChecked = settings.cust_plt;
             win.PdfContour.IsChecked = settings.pdf_contour;
             win.NameDoc.IsChecked = settings.doc_name;
             win.UpBleed.Text = settings.up_bleed.ToString() + " мм";
@@ -108,7 +107,6 @@ namespace SummaBarcodeCreater.MainWindowSet
                 }
                 settings.doc_name = win.NameDoc.IsChecked == true;
                 settings.plx = win.PlxCheck.IsChecked == true;
-                settings.cust_plt = win.CustomPLt.IsChecked == true;
                 settings.pdf_contour = win.PdfContour.IsChecked == true;
                 settings.up_bleed = ParseBleed(win.UpBleed.Text);
                 settings.down_bleed = ParseBleed(win.DownBleed.Text);

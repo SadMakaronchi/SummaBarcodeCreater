@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:SummaBarcodeCreater"
              mc:Ignorable="d" 
-             Loaded="Window_Loaded" MinWidth="340" Width="340" Height="580"  ResizeMode="NoResize" Title="Настройки файла резки" WindowStartupLocation="CenterScreen" Topmost="True">
+             Loaded="Window_Loaded" MinWidth="340" Width="340" Height="525"  ResizeMode="NoResize" Title="Настройки файла резки" WindowStartupLocation="CenterScreen" Topmost="True">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -29,15 +29,13 @@
             <CheckBox Name="Smothing" Margin="20,73,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
             <CheckBox Name="Barcode2" Margin="20,93,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
             <CheckBox Name="NameDoc" Margin="20,113,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBlock Name="PathCon" Margin="20,193,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Путь сохранения файла резки:"/>
-            <TextBox Name="Path" Margin="20,212,105,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" IsEnabled="False"/>
-            <Button Name="PathButton" Margin="0,212,20,0" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="24" Content="Выбрать" Click="FolderClick"/>
+            <TextBlock Name="PathCon" Margin="20,183,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Путь сохранения файла резки:"/>
+            <TextBox Name="Path" Margin="20,202,105,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" IsEnabled="False"/>
+            <Button Name="PathButton" Margin="0,202,20,0" HorizontalAlignment="Right" VerticalAlignment="Top" Width="80" Height="24" Content="Выбрать" Click="FolderClick"/>
             <TextBlock Name="PlxCheckText" Text="Создать *plx файл для сервера резки ColorGate" Margin="45,133,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <CheckBox x:Name="PlxCheck" Margin="20,134,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <CheckBox x:Name="CustomPLt" Margin="20,155,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBlock Text="Использовать встроенный экспорт" Margin="45,154,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <CheckBox Name="PdfContour" Margin="20,175,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBlock Name="PdfContourText" Text="Использовать в качестве файла резки pdf" Margin="45,174,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <CheckBox Name="PdfContour" Margin="20,155,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBlock Name="PdfContourText" Text="Использовать в качестве файла резки pdf" Margin="45,154,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Grid>
         <StackPanel Margin ="0" Name="Layers_Stack" VerticalAlignment="Center" HorizontalAlignment="Stretch">
             <TextBlock Name="ColorNm" Margin="20,5,0,5" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Слои резки в задании:"/>
@@ -48,7 +46,8 @@
                         VerticalAlignment="bottom" 
                         HorizontalAlignment="Left" 
                         Height="20" Width="20" 
-                        Click="Addlayer_click">
+                        Click="Addlayer_click"
+                        ToolTip="Добавление нового слоя">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="/SummaBarcodeCreater;component/icons/add.png"/>
                 </StackPanel>
@@ -62,7 +61,8 @@
                         HorizontalAlignment="Left" 
                         Height="20" 
                         Width="20"
-                        Click="Deletelayer_click">
+                        Click="Deletelayer_click"
+                        ToolTip="Удаление выбраного слоя">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="/SummaBarcodeCreater;component/icons/delete.png"/>
                 </StackPanel>
@@ -72,7 +72,8 @@
                         VerticalAlignment="bottom" 
                         HorizontalAlignment="Left" 
                         Height="20" Width="20"
-                        Click="LayerUp_click">
+                        Click="LayerUp_click"
+                        ToolTip="Изменение позиции слоя в порядке резки на одну позицию вверх">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="/SummaBarcodeCreater;component/icons/up.png"/>
                 </StackPanel>
@@ -83,7 +84,8 @@
                         HorizontalAlignment="Left" 
                         Height="20" 
                         Width="20"
-                        Click="LayerDown_click">
+                        Click="LayerDown_click"
+                        ToolTip="Изменение позиции слоя в порядке резки на одну позицию вниз">
                 <StackPanel Orientation="Horizontal">
                     <Image Source="/SummaBarcodeCreater;component/icons/down.png"/>
                 </StackPanel>
@@ -96,10 +98,136 @@
             <TextBlock Name="down" Margin="20,64,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Снизу:"/>
             <TextBlock Name="right" Margin="20,94,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Справа:"/>
             <TextBlock Name="bottom" Margin="20,124,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="Слева:"/>
-            <TextBox x:Name="UpBleed" Margin="73,30,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-            <TextBox x:Name="DownBleed" Margin="73,60,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-            <TextBox x:Name="RightBleed" Margin="73,90,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
-            <TextBox x:Name="LeftBleed" Margin="73,120,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="90" Height="24"/>
+            <StackPanel Margin="73,30,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Button Width="15" 
+                            Height="12"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="PlusVlm">
+                        <TextBlock Text="▲"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                    <Button Width="15" 
+                            Height="12" 
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="MinusVlm">
+                        <TextBlock Text="▼"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1.5"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+                <TextBox x:Name="UpBleed" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Width="75" Height="24"/>
+            </StackPanel>
+
+            <StackPanel Margin="73,60,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Button Width="15" 
+                            Height="12"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="PlusVlm">
+                        <TextBlock Text="▲"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                    <Button Width="15" 
+                            Height="12" 
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="MinusVlm">
+                        <TextBlock Text="▼"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1.5"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+                <TextBox x:Name="DownBleed" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Width="75" Height="24"/>
+            </StackPanel>
+            <StackPanel Margin="73,90,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Button Width="15" 
+                            Height="12"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="PlusVlm">
+                        <TextBlock Text="▲"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                    <Button Width="15" 
+                            Height="12" 
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="MinusVlm">
+                        <TextBlock Text="▼"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1.5"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+                <TextBox x:Name="RightBleed" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Width="75" Height="24"/>
+            </StackPanel>
+            <StackPanel Margin="73,120,0,0" Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <Button Width="15" 
+                            Height="12"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="PlusVlm">
+                        <TextBlock Text="▲"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                    <Button Width="15" 
+                            Height="12" 
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Click="MinusVlm">
+                        <TextBlock Text="▼"
+                                   FontSize="7">
+                            <TextBlock.RenderTransform>
+                                <TranslateTransform Y="-1.5"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+                <TextBox x:Name="LeftBleed" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Width="75" Height="24"/>
+            </StackPanel>
+            
             <Button Name="OK" Margin="20,155,20,20" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="30" Content="Сохранить настройки" Click="Ok_click"/>
         </Grid>
     </StackPanel>

@@ -31,24 +31,9 @@ public class HpglToXml
             double xMm = x * 0.025;
             double yMm = y * 0.025;
 
-            XElement curve = new XElement(
-                ns + "Curve",
-                new XAttribute(
-                    "Type",
-                    command == "PD" ? "Line" : "Move"
-                ),
-                new XElement(
-                    ns + "Coordinate",
-                    new XAttribute(
-                        "X",
-                        xMm.ToString("0.000", CultureInfo.InvariantCulture)
-                    ),
-                    new XAttribute(
-                        "Y",
-                        yMm.ToString("0.000", CultureInfo.InvariantCulture)
-                    )
-                )
-            );
+            XElement curve = new XElement(ns + "Curve", new XAttribute("Type", command == "PD" ? "Line" : "Move"),
+            new XElement(ns + "Coordinate", new XAttribute("X", xMm.ToString("0.000", CultureInfo.InvariantCulture)),
+            new XAttribute("Y", yMm.ToString("0.000", CultureInfo.InvariantCulture))));
 
             curves.Add(curve);
         }

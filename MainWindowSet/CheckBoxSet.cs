@@ -8,25 +8,12 @@ namespace SummaBarcodeCreater.MainWindowSet
         public void SubscribeEventCheckbox(MainWindow mainwindow)
         {
             win = mainwindow;
-            win.CustomPLt.Click += CustomCheck;
             win.PdfContour.Click += CustomCheck;
         }
 
         public void CustomCheck(object sender, RoutedEventArgs e) //управление чекбоксами
         {
-            if (win.CustomPLt.IsChecked == false)
-            {
-                win.PdfContour.IsEnabled = false;
-                win.PdfContour.IsChecked = false;
-                win.PdfContourText.Opacity = 0.5;
-                win.PdfContour.Opacity = 0.5;
-            }
-            else
-            {
-                win.PdfContour.IsEnabled = true;
-                win.PdfContourText.Opacity = 1;
-                win.PdfContour.Opacity = 1;
-            }
+            
 
             if (win.PdfContour.IsChecked == true)
             {

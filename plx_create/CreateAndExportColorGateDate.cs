@@ -4,6 +4,7 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Xml.Linq;
@@ -19,12 +20,11 @@ public class CreateAndExportColorGateDate
     public Define_per define_per;
     public LayerAndSearchContour layers;
     public Settings settings;
-    public ExportPlt export_plt;
     public int x;
     public int y;
     public bool rotate;
     public string hpgl_string;
-    public string Plx(Define_per define_per,LayerAndSearchContour layers,Settings settings,bool rotate,string hpgl)
+    public string Plx(Define_per define_per,LayerAndSearchContour layers,Settings settings,bool rotate,string[] hpgl)
     {
         this.define_per = define_per;
         this.layers = layers;
@@ -34,10 +34,42 @@ public class CreateAndExportColorGateDate
         Stream stream = assembly.GetManifestResourceStream("SummaBarcodeCreater.plx_create.ColorGateData.xml");
         base64 = BitmapToBase64();
         date = DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:sszzz");
-        var curve = HpglToXml.Convert(hpgl);
+
         XDocument doc = XDocument.Load(stream);
 
         XNamespace ns = "urn:schemas-colorgate-com:cutjobinformation";
+
+        for(int i = 1; i < hpgl.Length;i++)
+        {
+            var curve = HpglToXml.Convert(hpgl[i]);
+
+            XElement curvedat = doc.Root.Element(ns + "PreviewData")
+                                        .Element(ns + "PreviewPage")
+                                        .Element(ns + "Paths");
+            XElement path = new XElement("Path");
+            path.SetAttributeValue("Name", layers.ColorContour[i]);
+            path.SetAttributeValue("Color", color(settings.CuttingLayers[i].tool));
+            path.SetAttributeValue("X", -define_per.corelDoc.ActivePage.SizeHeight);
+            path.SetAttributeValue("Y", -define_per.corelDoc.ActivePage.SizeWidth);
+            path.Add(curve.Nodes());
+            curvedat.Add(path);
+
+            string color(int num)
+            {
+                switch (num)
+                {
+                    case 1: return "#FF0000";
+                    case 2: return "#FFFF00";
+                    case 3: return "#7FFF00";
+                    case 4: return "#000000";
+                    case 5: return "#1E90FF";
+                    case 6: return "#00FFFF";
+                    case 7: return "#FF1493";
+                    default: return "";
+                }
+            }
+        }
+         
 
         // JobInfo
         XElement jobInfo = doc.Root.Element(ns + "JobInfo");
@@ -60,13 +92,7 @@ public class CreateAndExportColorGateDate
                                  .Element(ns + "Image");
                  image.SetAttributeValue("Data", base64);
 
-        XElement curvedat = doc.Root.Element(ns + "PreviewData")
-                                 .Element(ns + "PreviewPage")
-                                 .Element(ns + "Paths")
-                                 .Element(ns + "Path");
-        curvedat.RemoveNodes();
-
-        curvedat.Add(curve.Nodes());
+        
 
        
 
@@ -77,19 +103,6 @@ public class CreateAndExportColorGateDate
                                 .Element(ns + "Position");
                  Size.SetAttributeValue("Width", layers.metk_sum.Shapes.All().SizeWidth);
                  Size.SetAttributeValue("Height", layers.metk_sum.Shapes.All().SizeHeight);
-
-       
-
-            XElement otst2 = doc.Root.Element(ns + "PreviewData")
-                                    .Element(ns + "PreviewPage")
-                                    .Element(ns + "Paths")
-                                    .Element(ns + "Path");
-            otst2.SetAttributeValue("X", - define_per.corelDoc.ActivePage.SizeHeight);
-            otst2.SetAttributeValue("Y", - define_per.corelDoc.ActivePage.SizeWidth);
-        
-        
-
-
 
             // Возвращаем XML в string
             return doc.ToString();

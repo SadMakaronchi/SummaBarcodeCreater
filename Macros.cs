@@ -1,6 +1,7 @@
 ﻿using Corel.Interop.VGCore;
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using Application = Corel.Interop.VGCore.Application;
 
@@ -18,9 +19,8 @@ namespace SummaBarcodeCreater
     public class Macros
     {
         public bool rotate; //определяет поворот файла для экспорта со вторым баркодом
-        public ExportPlt export_plt;
-        public string hpgl1; //готовый plt, нужен для создания plx
-        public string hpgl2; //готовый plt, нужен для создания plx
+        public string[] hpgl1; //готовый plt, нужен для создания plx
+        public string[] hpgl2; //готовый plt, нужен для создания plx
         public void StartMacros(Application app)  
         {
             if (app.Documents.Count == 0)
@@ -80,8 +80,7 @@ namespace SummaBarcodeCreater
                     numbers.Calc();
                     var create_barcode = new CreateBarcode();
                     create_barcode.Create(layerAndSearchContour, numbers, settings, define_per);//создание баркодов
-                    if (settings.cust_plt) //свой plt конвертер
-                    {
+                  
                         var pdf = new ExportToPDF();
                         hpgl1 = pdf.BeginExport(define_per.corelApp,
                                                numbers.down_number,
@@ -89,27 +88,24 @@ namespace SummaBarcodeCreater
                                                define_per,
                                                LayerAndContour,
                                                OPOS_marks, rotate = false);
-                        if (settings.barc2)
+                        
+                            if (settings.barc2)
                             hpgl2 = pdf.BeginExport(define_per.corelApp,
                                                    numbers.up_number,
                                                    settings,
                                                    define_per,
                                                    LayerAndContour,
                                                    OPOS_marks, rotate = true);
+                        
                         define_per.allShapes.AlignRangeToPage(cdrAlignType.cdrAlignVCenter);
                         define_per.allShapes.AlignRangeToPage(cdrAlignType.cdrAlignHCenter);
-                        layerAndSearchContour.rzk.Printable = false;
-                        layerAndSearchContour.rzk.Visible = false;
-                    }
-                    else
-                    {
-                        export_plt = new ExportPlt();//экспорт
-                        export_plt.define_obj(layerAndSearchContour, settings, define_per, numbers, OPOS_marks);
-                        define_per.allShapes.AlignRangeToPage(cdrAlignType.cdrAlignVCenter);
-                        define_per.allShapes.AlignRangeToPage(cdrAlignType.cdrAlignHCenter);
-                        layerAndSearchContour.rzk.Printable = false;
-                        layerAndSearchContour.rzk.Visible = false;
-                    }
+                        foreach (string rzk in LayerAndContour.rzk_all)
+                        {
+                            define_per.ActPage.Layers.Find(rzk).Printable = false;
+                            define_per.ActPage.Layers.Find(rzk).Visible = false;
+                        }
+                    
+                   
                     if (settings.plx == true)
                     {
                         define_per.ActPage.SizeHeight = define_per.allShapes.SizeHeight;
@@ -123,8 +119,6 @@ namespace SummaBarcodeCreater
                         }
 
                         bool rotate = false;
-                        if (!settings.cust_plt)
-                        hpgl1 = export_plt.plt1;
                         File.WriteAllText((Path.Combine(settings.path_plt, numbers.down_number.ToString() + ".plx")),
                                                         createPlx.Plx(define_per,
                                                                       LayerAndContour,
@@ -135,8 +129,6 @@ namespace SummaBarcodeCreater
                     if (settings.plx == true && settings.barc2 == true)
                     {
                         bool rotate = true;
-                        if (!settings.cust_plt)
-                        hpgl2 = export_plt.plt2;
                         File.WriteAllText((Path.Combine(settings.path_plt, numbers.up_number.ToString() + ".plx")),
                                                         createPlx.Plx(define_per,
                                                         LayerAndContour,

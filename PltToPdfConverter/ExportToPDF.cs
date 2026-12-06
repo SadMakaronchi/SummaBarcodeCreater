@@ -4,6 +4,7 @@ using iText.Kernel.Pdf.Canvas;
 using iText.Kernel.Pdf.Xobject;
 using System;
 using System.IO;
+using System.Windows.Forms;
 using Application = Corel.Interop.VGCore.Application;
 using Path = System.IO.Path;
 using Rectangle = iText.Kernel.Geom.Rectangle;
@@ -21,7 +22,8 @@ namespace SummaBarcodeCreater
         public double pageWidthPoints;
         public double pageHeightPoints;
         public string plt;
-        public string BeginExport(Application app, long numbName,
+     
+        public string[] BeginExport(Application app, long numbName,
                                                  Settings settings,
                                                  Define_per define_per,
                                                  LayerAndSearchContour layers,
@@ -34,13 +36,14 @@ namespace SummaBarcodeCreater
             string path = settings.path_plt;
             string name = Path.Combine(path, numbName.ToString() + ".pdf");
             lrs.metk_sum.Shapes.All().CreateSelection();
-            lrs.rzk.Shapes.All().AddToSelection();
-
+            foreach(string lr in lrs.rzk_all)
+            perm.ActPage.Layers.Find(lr).Shapes.All().AddToSelection();
+            var l = settings.CuttingLayers.Count;
             if (settings.pdf_contour && rotate)
                 opos.mark_bottom.Selected = false;
             if (settings.pdf_contour && !rotate)
                 opos.mark_top.Selected = false;
-
+            string[] cntr = new string[settings.CuttingLayers.Count - 1];
             var exprt = perm.corelDoc.PDFSettings;
             exprt.PublishRange = pdfExportRange.pdfSelection;
             exprt.PageRange = "1";
@@ -101,19 +104,27 @@ namespace SummaBarcodeCreater
 
             if (!settings.pdf_contour)
             {
-                foreach (string color in settings.color_name)
+                
+                for(int i = 0;i < settings.CuttingLayers.Count - 1;i++)
                 {
-                    var contours = PdfContourExtractor.Extract(name, color); //получение контуров из pdf
-                    using (var reader = new PdfReader(name))
-                    using (var pdf = new PdfDocument(reader))
+                    string all_contours = "";
+                    foreach (string color in settings.CuttingLayers[i+1].color_name)
                     {
-                        pageWidthPoints = pdf.GetPage(1).GetPageSize().GetWidth() - 0.7 * 72.0 / 25.4; //ручное вычитание в пунктах из-за приколов корела
-                        pageHeightPoints = pdf.GetPage(1).GetPageSize().GetHeight() - 0.7 * 72.0 / 25.4;
+                        var contours = PdfContourExtractor.Extract(name, color); //получение контуров из pdf
+                        using (var reader = new PdfReader(name))
+                        using (var pdf = new PdfDocument(reader))
+                        {
+                            pageWidthPoints = pdf.GetPage(1).GetPageSize().GetWidth() - 0.7 * 72.0 / 25.4; //ручное вычитание в пунктах из-за приколов корела
+                            pageHeightPoints = pdf.GetPage(1).GetPageSize().GetHeight() - 0.7 * 72.0 / 25.4;
+                        }
+                        plt = PltWriter.Write(contours, pageWidthPoints, pageHeightPoints, rotate);
+                        all_contours = all_contours + Environment.NewLine + plt;
+                        Order order = new Order();
+                        PltOrdered = order.Process(all_contours.ToString());
                     }
-                    plt = PltWriter.Write(contours, pageWidthPoints, pageHeightPoints, rotate);
-                    Order order = new Order();
-                    PltOrdered = order.Process(plt.ToString());
+                    cntr[i] = PltOrdered;
                 }
+
 
                 using (StreamWriter sw = new StreamWriter(Path.Combine(path, numbName.ToString() + ".plt")))
                 {
@@ -137,13 +148,17 @@ namespace SummaBarcodeCreater
                     sw.WriteLine("END.");
                     sw.WriteLine("IN;");
                     sw.WriteLine("PA;");
-                    sw.WriteLine(PltOrdered);
+                    for (int i = 0; i < cntr.Length; i++)
+                    {
+                        sw.WriteLine("SP" + settings.CuttingLayers[i + 1].tool.ToString());
+                        sw.WriteLine(cntr[i]);
+                    }
                     sw.WriteLine("PG;");
 
                     File.Delete(name);
                 }
 
-                return PltOrdered;
+                return cntr;
             }
             else
             {

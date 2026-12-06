@@ -14,8 +14,6 @@
 	<PreviewData>
 		<PreviewPage Width="0" Height="0">
 			<Paths SwappedXY="true" FlippedHorizontal="false" FlippedVertical="true">
-				<Path Name="CutContour" Color="#000000" X="" Y="">
-				</Path>
 			</Paths>
 			<Images>
 				<Image Data="">

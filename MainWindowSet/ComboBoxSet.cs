@@ -277,24 +277,37 @@ namespace SummaBarcodeCreater
 
         private void Border_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (e.OriginalSource is DependencyObject source)
+            try
             {
-                // Проверяем, находится ли источник клика внутри ComboBox
-                DependencyObject parent = source;
-
-                while (parent != null)
+                foreach (var child in win.Layers_Stack.Children)
                 {
-                    if (parent is ComboBox)
-                        return;
-
-                    parent = VisualTreeHelper.GetParent(parent);
+                    if (child is Border b && b.Tag?.ToString() == "Selected")
+                    b.Tag = null;
                 }
-            }
 
-            if (sender is Border border)
+                    if (e.OriginalSource is DependencyObject source)
+                    {
+                        DependencyObject parent = source;
+
+                        while (parent != null)
+                        {
+                            if (parent is ComboBox)
+                                return;
+
+                            parent = VisualTreeHelper.GetParent(parent);
+                        }
+                    }
+
+                    if (sender is Border border)
+                    {
+                        bool isSelected = border.Tag?.ToString() == "Selected";
+                        border.Tag = isSelected ? null : "Selected";
+                    }
+                
+            }
+            catch (Exception ex)
             {
-                bool isSelected = border.Tag?.ToString() == "Selected";
-                border.Tag = isSelected ? null : "Selected";
+                MessageBox.Show(ex.ToString());
             }
         }
 

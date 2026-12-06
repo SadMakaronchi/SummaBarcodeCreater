@@ -481,7 +481,10 @@
 
                             <Setter TargetName="templateRoot"
                                     Property="Background"
-                                    Value="#ff3399ff"/>
+                                    Value="{DynamicResource Button.MouseOver.Background}"/>
+                            <Setter TargetName="templateRoot"
+                                    Property="BorderBrush"
+                                    Value="{DynamicResource Button.MouseOver.Border}"/>
 
                         </DataTrigger>
                     </ControlTemplate.Triggers>
@@ -633,7 +636,7 @@
 
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Border}}"
              Value="Selected">
-                <Setter Property="Background" Value="#ff3399ff"/>
+                <Setter Property="Background" Value="#FF2C628B"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -771,11 +774,12 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}"
                      Value="Selected">
-                <Setter Property="Background" Value="#ff3399ff"/>
+                <Setter Property="Background" Value="{DynamicResource Button.MouseOver.Background}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Button.MouseOver.Border}"/>
             </DataTrigger>
 
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" Value="#ff3399ff"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Button.MouseOver.Border}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -786,7 +790,8 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Border}}"
                      Value="Selected">
-                <Setter Property="Background" Value="#ff3399ff"/>
+                <Setter Property="Background" Value="{DynamicResource Button.MouseOver.Background}"/>
+                
             </DataTrigger>
         </Style.Triggers>
     </Style>

@@ -164,7 +164,6 @@
     <Compile Include="DataSource\DataSourceFactory.cs" />
     <Compile Include="DataSource\SummaBarcodeCreaterDataSource.cs" />
     <Compile Include="Entry.cs" />
-    <Compile Include="ExportPlt.cs" />
     <Compile Include="PltToPdfConverter\ExportToPDF.cs" />
     <Compile Include="PltToPdfConverter\PltWriter.cs" />
     <Compile Include="plx_create\hpglToXmL.cs" />
