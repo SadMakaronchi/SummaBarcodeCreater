@@ -42,7 +42,7 @@
 - :new: появился вариант выбора экспорта файла резки средствами плагина, а не через экспорт CorelDraw; это должно быть немного быстрее и исключить некоторые ошибки при работе с длинными файлами, однако из-за ограничений      экспорта pdf из корела(плагин конвертирует pdf в plt) файл резки не может быть больше 5м по длинной стороне
 <table>
   <td align="center" width="50%">
-    <img  alt="image" src="https://github.com/user-attachments/assets/90e34a07-04e5-473e-ab92-f17015377e94" />
+    <img width="873" height="1364" alt="image" src="https://github.com/user-attachments/assets/b3825b6a-7f64-4c0e-a347-a1bfd4f80d18" />
     <br>
     <b>Окно настроек</b>
   </td>
