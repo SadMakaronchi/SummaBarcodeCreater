@@ -39,7 +39,7 @@ public class CreateAndExportColorGateDate
 
         XNamespace ns = "urn:schemas-colorgate-com:cutjobinformation";
 
-        for(int i = 1; i < hpgl.Length;i++)
+        for(int i = 0; i < hpgl.Length;i++)
         {
             var curve = HpglToXml.Convert(hpgl[i]);
 
@@ -47,8 +47,8 @@ public class CreateAndExportColorGateDate
                                         .Element(ns + "PreviewPage")
                                         .Element(ns + "Paths");
             XElement path = new XElement("Path");
-            path.SetAttributeValue("Name", layers.ColorContour[i]);
-            path.SetAttributeValue("Color", color(settings.CuttingLayers[i].tool));
+            path.SetAttributeValue("Name", layers.ColorContour[i+1]);
+            path.SetAttributeValue("Color", color(settings.CuttingLayers[i+1].tool));
             path.SetAttributeValue("X", -define_per.corelDoc.ActivePage.SizeHeight);
             path.SetAttributeValue("Y", -define_per.corelDoc.ActivePage.SizeWidth);
             path.Add(curve.Nodes());
