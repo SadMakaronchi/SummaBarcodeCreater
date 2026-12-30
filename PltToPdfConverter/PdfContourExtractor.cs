@@ -122,20 +122,28 @@ namespace SummaBarcodeCreater
 
         public static List<Contour> Extract(string pdfPath,string spotColorName,int pageNumber = 1) // этот метод вызываем
         {
-            using (var reader = new PdfReader(pdfPath))
-            using (var pdf = new PdfDocument(reader))
+            try
             {
-                if (pageNumber > pdf.GetNumberOfPages())
+                using (var reader = new PdfReader(pdfPath))
+                using (var pdf = new PdfDocument(reader))
                 {
-                    throw new ArgumentOutOfRangeException(nameof(pageNumber));
+                    if (pageNumber > pdf.GetNumberOfPages())
+                    {
+                        throw new ArgumentOutOfRangeException(nameof(pageNumber));
+                    }
+
+                    var listener = new PathListener(spotColorName);
+                    var processor = new PdfCanvasProcessor(listener);
+
+                    processor.ProcessPageContent(pdf.GetPage(pageNumber));
+
+                    return listener.Contours;
                 }
-
-                var listener = new PathListener(spotColorName);
-                var processor = new PdfCanvasProcessor(listener);
-
-                processor.ProcessPageContent(pdf.GetPage(pageNumber));
-
-                return listener.Contours;
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show(ex.ToString());
+                return null;
             }
         }
     }

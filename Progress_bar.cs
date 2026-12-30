@@ -1,91 +1,45 @@
 ﻿using System;
-using System.Runtime.InteropServices;
 using System.Threading;
-using Application = Corel.Interop.VGCore.Application;
+using System.Windows.Threading;
 
 namespace SummaBarcodeCreater
 {
-    public class Progress_bar
+    public sealed class Progress_bar
     {
-        private Thread uiThread;
         public Progress win;
-        private Application corelApp;
-        private IntPtr hwnd;
-
-        private ManualResetEventSlim windowReady =
-            new ManualResetEventSlim(false);
-
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        public static extern int MessageBox(
-            IntPtr hWnd,
-            string text,
-            string caption,
-            uint type);
-
-        [DllImport("user32.dll")]
-        private static extern IntPtr GetForegroundWindow();
-
-        public void Progress(Application app)
+        Thread thread;
+        public void Progress(object app)
         {
-            corelApp = app;
-
-            hwnd = GetForegroundWindow();
-
-            // На случай повторного запуска
-            windowReady.Reset();
-
-            uiThread = new Thread(() =>
+            using (var ready = new ManualResetEventSlim())
             {
-                win = new Progress(app);
-
-                win.Show();
-
-                win.Dispatcher.Invoke(
-                    () => { },
-                    System.Windows.Threading.DispatcherPriority.Render);
-
-                // Сообщаем основному потоку,
-                // что окно уже создано и показано
-                windowReady.Set();
-
-                System.Windows.Threading.Dispatcher.Run();
-            });
-
-            uiThread.SetApartmentState(ApartmentState.STA);
-            uiThread.Start();
-
-            // Ждём создания окна
-            windowReady.Wait();
+                Exception error = null;
+                thread = new Thread(() =>
+                {
+                    try
+                    {
+                        win = new Progress(app);
+                        win.Closed += (s, e) => Dispatcher.CurrentDispatcher.BeginInvokeShutdown(DispatcherPriority.Background);
+                        win.Show();
+                        win.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+                        ready.Set();
+                        Dispatcher.Run();
+                    }
+                    catch (Exception ex) { error = ex; ready.Set(); }
+                });
+                thread.SetApartmentState(ApartmentState.STA);
+                thread.IsBackground = true;
+                thread.Start();
+                ready.Wait();
+                if (error != null) throw new InvalidOperationException("Не удалось открыть окно прогресса.", error);
+            }
         }
-
-        public void ShowMessage(
-            string text,
-            string caption = "Добавление меток и экспорт plt")
-        {
-            // Сначала закрываем Progress
-            Progress_stop();
-
-            // Потом показываем MessageBox
-            MessageBox(
-                hwnd,
-                text,
-                caption,
-                0x30);
-        }
-
+        public void ShowMessage(string text, string caption = "Добавление меток и экспорт plt")
+        { Progress_stop(); System.Windows.MessageBox.Show(text, caption); }
         public void Progress_stop()
         {
-            if (win != null)
-            {
-                win.Dispatcher.Invoke(() =>
-                {
-                    if (win != null)
-                    {
-                        win.Close();
-                        win = null;
-                    }
-                });
-            }
+            var window = win;
+            if (window != null && !window.Dispatcher.HasShutdownStarted)
+                window.Dispatcher.Invoke(() => { window.Close(); win = null; });
         }
     }
 }

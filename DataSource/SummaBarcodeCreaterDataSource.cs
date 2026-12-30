@@ -1,6 +1,9 @@
 ﻿using Corel.Interop.VGCore;
+using System;
 using System.Runtime.InteropServices;
+using System.Windows;
 using Application = Corel.Interop.VGCore.Application;
+
 namespace SummaBarcodeCreater
 {
     [ComVisible(true)]
@@ -24,7 +27,7 @@ namespace SummaBarcodeCreater
         public void Settings()
         {
             var set = new Settings_win();
-            set.Start(CorelApp);
+            set.Start(CorelApp);   
         }
     }
 }

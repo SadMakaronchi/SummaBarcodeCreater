@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{EE389DF7-73AD-4C04-908F-0E0538A3CB12}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AcrobatSdk Condition="'$(AcrobatSdk)' == ''">$(MSBuildThisFileDirectory)Acrobat_DC_SDK_Windows_2021_v3\Acrobat_DC_SDK_Windows_2021_v3\Adobe\Acrobat DC SDK\Version 1</AcrobatSdk>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)..\build-native\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\build-native\obj\$(Configuration)\</IntDir>
+    <TargetName>Summa</TargetName><TargetExt>.api</TargetExt><IgnoreImportLibrary>true</IgnoreImportLibrary>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(AcrobatSdk)\PluginSupport\Headers;$(AcrobatSdk)\PluginSupport\Headers\SDK;$(AcrobatSdk)\PluginSupport\Headers\ADM;$(AcrobatSdk)\PluginSupport\Headers\API;$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN_PLATFORM;WIN32;_WINDOWS;WIN_ENV;ACRO_SDK_LEVEL=0x000A0000;PI_ACROCOLOR_VERSION=0x00060000;PDMETADATA_HFT=1;PLUGIN=1;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      
+    </ClCompile>
+    <ResourceCompile><AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ResourceCompile>
+    <Link>
+      <AdditionalOptions>/EXPORT:PlugInMain %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="SummaInit.cpp" />
+    <ClCompile Include="ClrHost.cpp" />
+    <ClCompile Include="$(AcrobatSdk)\PluginSupport\Headers\API\PIMain.c"><CompileAs>CompileAsC</CompileAs></ClCompile>
+    <ResourceCompile Include="Summa.rc" />
+  </ItemGroup>
+  <Target Name="CheckSdk" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(AcrobatSdk)\PluginSupport\Headers\API\PIMain.c')" Text="Set AcrobatSdk to the Acrobat SDK Version 1 directory containing PluginSupport." />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
+

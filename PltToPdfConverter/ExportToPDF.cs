@@ -4,6 +4,7 @@ using iText.Kernel.Pdf.Canvas;
 using iText.Kernel.Pdf.Xobject;
 using System;
 using System.IO;
+using System.Reflection;
 using System.Windows.Forms;
 using Application = Corel.Interop.VGCore.Application;
 using Path = System.IO.Path;
@@ -101,7 +102,7 @@ namespace SummaBarcodeCreater
             exprt.ProtectedTextAsCurves = true;
             exprt.UsePageBoundingBox = false;
             perm.corelDoc.PublishToPDF(name);
-
+         
             if (!settings.pdf_contour)
             {
                 
@@ -110,6 +111,7 @@ namespace SummaBarcodeCreater
                     string all_contours = "";
                     foreach (string color in settings.CuttingLayers[i+1].color_name)
                     {
+                        
                         var contours = PdfContourExtractor.Extract(name, color); //получение контуров из pdf
                         using (var reader = new PdfReader(name))
                         using (var pdf = new PdfDocument(reader))

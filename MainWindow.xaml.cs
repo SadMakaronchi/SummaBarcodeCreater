@@ -1,25 +1,23 @@
-﻿using Microsoft.WindowsAPICodePack.Dialogs;
+﻿
 using SummaBarcodeCreater.MainWindowSet;
+using Microsoft.WindowsAPICodePack.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Application = Corel.Interop.VGCore.Application;
-using corel = Corel.Interop.VGCore;
+
+
 
 namespace SummaBarcodeCreater
 {
 
     public partial class MainWindow : Window
     {
-        public corel.Application corelApp;
-        public string fn;
+        public CommonOpenFileDialog dialog; 
+        public StylesController stylesController; 
         public Settings settings;
         public Settings_define settings_define;
-        public CommonOpenFileDialog dialog;
-        public StylesController stylesController;
-
         private T FindByTag<T>(DependencyObject parent, string tag)
         where T : FrameworkElement
         {
@@ -42,51 +40,28 @@ namespace SummaBarcodeCreater
             return null;
         }
 
-        public MainWindow(Application app, CommonOpenFileDialog dialog)
+        public MainWindow(object app, CommonOpenFileDialog dialog)
         {
-            corelApp = app;
+            this.dialog = dialog;
             settings_define = new Settings_define();
             settings = settings_define.Get_settings();
-            this.dialog = dialog;
             InitializeComponent();
-            try
-            {
-                stylesController = new StylesController(Resources, corelApp);
+            stylesController = new StylesController(Resources, app);
 
-            }
-            catch
-            {
-                MessageBox.Show("VGCore Erro");
-            }
-            try
-            {
-                CheckBoxSet cds = new CheckBoxSet();
-                cds.SubscribeEventCheckbox(this);
-                ComboBoxSet cbs = new ComboBoxSet();
-                cbs.SubscriptionOnEvents(this);
-                for (int i = 1; i < settings.CuttingLayers.Count; i++)
-                {
-                    cbs.Method_Layer(this, settings, settings.CuttingLayers[i].color_name, settings.CuttingLayers[i].tool);
-                }
-                cbs.FillupComboBox(this);
-                GetSetSettings gts = new GetSetSettings();
-                gts.GetSettings(this);
-                TextBoxSet tbs = new TextBoxSet();
-                tbs.SubscribingEventsTextBox(this);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
+            new CheckBoxSet().SubscribeEventCheckbox(this);
+            var combo = new ComboBoxSet();
+            combo.SubscriptionOnEvents(this);
+            for (int i = 1; i < settings.CuttingLayers.Count; i++)
+            combo.Method_Layer(this, settings, settings.CuttingLayers[i].color_name, settings.CuttingLayers[i].tool);
+            combo.FillupComboBox(this);
+            new GetSetSettings().GetSettings(this);
+            new TextBoxSet().SubscribingEventsTextBox(this);
         }
 
         public void Window_Loaded(object sender, RoutedEventArgs e)
         {
             stylesController.LoadThemeFromPreference();
-
         }
-
-       
         public void Ok_click(object sender, RoutedEventArgs e) //кнопка сохранения
         {
             var colorsTools = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -241,19 +216,11 @@ namespace SummaBarcodeCreater
 
         }
 
-            [STAThread]
-        public void FolderClick(object sender, RoutedEventArgs e)//кнопка вызова проводника для выбора целевой папки
+        public void FolderClick(object sender, RoutedEventArgs e)
         {
-           
-            if (dialog.ShowDialog(this) == CommonFileDialogResult.Ok)
-            {
-                fn = dialog.FileName;
-                Path.Text = fn;
-            }
-
-
+            if (System.IO.Directory.Exists(Path.Text)) dialog.InitialDirectory = Path.Text;
+            if (dialog.ShowDialog(this) == CommonFileDialogResult.Ok) Path.Text = dialog.FileName;
         }
-
         public void PlusVlm(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
@@ -288,3 +255,4 @@ namespace SummaBarcodeCreater
     
 
 }
+

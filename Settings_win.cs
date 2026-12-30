@@ -1,53 +1,46 @@
-﻿using Microsoft.WindowsAPICodePack.Dialogs;
-using System;
+﻿using System;
+using System.IO;
 using System.Threading;
-using Application = Corel.Interop.VGCore.Application;
+using System.Windows;
+using System.Windows.Threading;
+using Microsoft.WindowsAPICodePack.Dialogs;
+
 namespace SummaBarcodeCreater
 {
-    public class Settings_win
+    public sealed class Settings_win
     {
-        private Thread uiThread;
-        private MainWindow win;
-
-        public void Start(Application app) //запуск окна настроек в отдельном потоке
+        public void Start(object app)
         {
-            Settings_define settings_define = new Settings_define();
-            Settings settings = settings_define.Get_settings();
-            var dialog = new CommonOpenFileDialog
+            var thread = new Thread(() =>
             {
-                IsFolderPicker = true,
-                InitialDirectory = settings.path_plt,
-                Title = "Выберите папку для сохранения файла резки в формате plt"
-            };
-
-            uiThread = new Thread(() =>
-            {
-                win = new MainWindow(app,dialog);
-                app.OnApplicationEvent += CorelApp_OnApplicationEvent;
-                win.Show();
-                win.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Render);
-                System.Windows.Threading.Dispatcher.Run();
-            });
-            uiThread.SetApartmentState(ApartmentState.STA);
-            uiThread.Start();
-        }
-        private void CorelApp_OnApplicationEvent(
-        string eventName,
-        ref object[] parameters)
-        {
-            if (eventName != "WorkspaceChanged" &&
-                eventName != "OnColorSchemeChanged")
-                return;
-
-            if (win == null)
-                return;
-
-            win.Dispatcher.BeginInvoke(
-                new Action(() =>
+                try
                 {
-                    win.stylesController?.LoadThemeFromPreference();
-                }));
+                    var settings = new Settings_define().Get_settings();
+                    var dialog = new CommonOpenFileDialog
+                    {
+                        IsFolderPicker = true,
+                        Title = "Выберите папку для сохранения файла резки в формате plt"
+                    };
+                    if (Directory.Exists(settings.path_plt)) dialog.InitialDirectory = settings.path_plt;
+                    var win = new MainWindow(app, dialog);
+                    var events = CorelThemeEvents.Subscribe(app, win);
+                    win.Closed += (s, e) =>
+                    {
+                        events?.Dispose();
+                        dialog.Dispose();
+                        Dispatcher.CurrentDispatcher.BeginInvokeShutdown(DispatcherPriority.Background);
+                    };
+                    win.Show();
+                    Dispatcher.Run();
+                }
+                catch (Exception ex) 
+                { 
+                    MessageBox.Show(ex.ToString(), "Summa"); 
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.IsBackground = true;
+            thread.Start();
         }
     }
 }
-

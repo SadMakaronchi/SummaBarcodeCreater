@@ -1,32 +1,25 @@
 ﻿using System;
-using Application = Corel.Interop.VGCore.Application;
 
 namespace SummaBarcodeCreater
 {
-    public class Entry
+    public sealed class Entry
     {
-        private Application corelApp;
-        
-        public void Begin(Application app) //запускаем основной код плагина
+        public void Begin(object app)
         {
-
-            corelApp = app;
-            if (corelApp == null)
-                throw new InvalidOperationException("Corel не инициализирован");
-            try
-            {
-                var macros = new Macros(); //непосредственно макрос
-                macros.StartMacros(corelApp);
-            }
-            finally
-            {
-                var progress = new Progress_bar();
-                progress.Progress_stop();
-            }
-
-
+            if (app is PdfPageRequest page) { Begin(page); return; }
+            CorelAdapter.Start(app);
         }
 
+        public void Begin(PdfPageRequest page)
+        {
+            if (page == null) throw new ArgumentNullException(nameof(page));
+            var progress = new Progress_bar();
+            try
+            {
+                progress.Progress(null);
+                new PdfMacros().StartMacros(page);
+            }
+            finally { progress.Progress_stop(); }
+        }
     }
-
 }

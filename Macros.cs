@@ -35,7 +35,7 @@ namespace SummaBarcodeCreater
                 Settings_define settings_define = new Settings_define();
                 Settings settings = settings_define.Get_settings();
                 CreateAndExportColorGateDate createPlx = new CreateAndExportColorGateDate();
-                var define_per = new Define_per();
+                Define_per define_per = new Define_per();
                 define_per.corelApp = app;
                 define_per.corelDoc = app.ActiveDocument;
                 define_per.ActPage = app.ActiveDocument.ActivePage;
@@ -67,18 +67,18 @@ namespace SummaBarcodeCreater
 
                     define_per.corelDoc.Unit = cdrUnit.cdrMillimeter;
                     //тут создаём рабочие слои
-                    var LayerAndContour = new LayerAndSearchContour();
+                    LayerAndSearchContour LayerAndContour = new LayerAndSearchContour();
                     LayerAndSearchContour layerAndSearchContour = LayerAndContour.CreateLayer(app, settings, define_per);//создаём слои и распределяем по слоям
                     if (layerAndSearchContour == null)
                     {
                         progress.ShowMessage("Контур резки не найден!");
                         return;
                     }
-                    var OPOS_marks = new OPOS_marks();
+                    OPOS_marks OPOS_marks = new OPOS_marks();
                     OPOS_marks.Create_marks(layerAndSearchContour, settings, define_per);//метки OPOS
-                    var numbers = new Numbers();//числа баркода
+                    Numbers numbers = new Numbers();//числа баркода
                     numbers.Calc();
-                    var create_barcode = new CreateBarcode();
+                    CreateBarcode create_barcode = new CreateBarcode();
                     create_barcode.Create(layerAndSearchContour, numbers, settings, define_per);//создание баркодов
                   
                         var pdf = new ExportToPDF();
@@ -120,21 +120,13 @@ namespace SummaBarcodeCreater
 
                         bool rotate = false;
                         File.WriteAllText((Path.Combine(settings.path_plt, numbers.down_number.ToString() + ".plx")),
-                                                        createPlx.Plx(define_per,
-                                                                      LayerAndContour,
-                                                                      settings,
-                                                                      rotate,
-                                                                      hpgl1));
+                        createPlx.Plx(define_per,LayerAndContour,settings,rotate,hpgl1));
                     }
                     if (settings.plx == true && settings.barc2 == true)
                     {
                         bool rotate = true;
                         File.WriteAllText((Path.Combine(settings.path_plt, numbers.up_number.ToString() + ".plx")),
-                                                        createPlx.Plx(define_per,
-                                                        LayerAndContour,
-                                                        settings,
-                                                        rotate,
-                                                        hpgl2));
+                        createPlx.Plx(define_per,LayerAndContour,settings,rotate,hpgl2));
                     }
 
 

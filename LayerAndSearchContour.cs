@@ -23,6 +23,7 @@ namespace SummaBarcodeCreater
         public Settings settings;
         public Define_per define_per;
         public Dictionary<int, string> ColorContour = new Dictionary<int, string>();
+        public List<Layer> layersToDelete = new List<Layer>();
         public LayerAndSearchContour CreateLayer(Application app,Settings settings,Define_per define_per)
         {
                 this.settings = settings;
@@ -31,13 +32,13 @@ namespace SummaBarcodeCreater
                 this.r = define_per.allShapes;
                 alllayersNames = new string[0];
                 var layers = define_per.ActPage.Layers;
-                define_per.corelDoc.Unit = corel.cdrUnit.cdrMillimeter;
+                define_per.corelDoc.Unit = cdrUnit.cdrMillimeter;
 
                 prnt = GetOrCreateLayer("печать");
                 metk_sum = GetOrCreateLayer("метки summa");
                 brk = GetOrCreateLayer("баркод");
                 define_per.allShapes.MoveToLayer(prnt);
-                    var layersToDelete = new System.Collections.Generic.List<Layer>();
+                    
 
                     foreach (Layer lr in layers)
                     {
@@ -70,7 +71,7 @@ namespace SummaBarcodeCreater
                 foreach (string color in settings.CuttingLayers[i].color_name)
                 {
                     cut = define_per.ActPage.Shapes.FindShapes(Query: "@outline.color.name='" + color + "'");
-                    if (cut != null)
+                    if (cut.Shapes.Count > 0)
                     {
                         Layer rzk = GetOrCreateLayer(name_lr(settings.CuttingLayers[i].tool));
                         cut.MoveToLayer(rzk);
@@ -96,12 +97,7 @@ namespace SummaBarcodeCreater
                 
                
             }
-            int klv_shp = 0;
-            foreach (string rzk in rzk_all)
-            {
-                klv_shp = klv_shp + layers.Find(rzk).Shapes.Count;
-            }
-                if (klv_shp == 0)
+                if (rzk_all.Count == 0)
                 {
                     return null;
                 }
